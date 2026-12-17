@@ -1,33 +1,23 @@
+import java.util.*;
+
 class Solution {
     public int thirdMax(int[] nums) {
-        Long max1 = null;
-        Long max2 = null;
-        Long max3 = null;
-
+        // 1. Add all elements to a Set to remove duplicates
+        Set<Integer> set = new HashSet<>();
         for (int num : nums) {
-            long n = num;
-            
-            // Skip duplicates
-            if ((max1 != null && n == max1) || 
-                (max2 != null && n == max2) || 
-                (max3 != null && n == max3)) {
-                continue;
-            }
-
-            // Shift values down to insert the new maximum
-            if (max1 == null || n > max1) {
-                max3 = max2;
-                max2 = max1;
-                max1 = n;
-            } else if (max2 == null || n > max2) {
-                max3 = max2;
-                max2 = n;
-            } else if (max3 == null || n > max3) {
-                max3 = n;
-            }
+            set.add(num);
         }
 
-        // Return the third maximum if it exists, otherwise the maximum
-        return max3 == null ? max1.intValue() : max3.intValue();
+        // 2. Convert the Set into a List so we can sort it
+        List<Integer> list = new ArrayList<>(set);
+        
+        // 3. Sort in descending order (largest to smallest)
+        Collections.sort(list, Collections.reverseOrder());
+
+        // 4. Return the 3rd maximum if it exists, otherwise return the 1st maximum
+        if (list.size() >= 3) {
+            return list.get(2);
+        }
+        return list.get(0);
     }
 }
